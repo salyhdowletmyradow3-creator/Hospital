@@ -5,7 +5,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: if [ -f hospital-multiplayer.zip ]; then unzip -oq hospital-multiplayer.zip; fi
+      - run: |
+          for f in *.zip; do unzip -oq "$f"; done
+          ls
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm ci && npm run build
